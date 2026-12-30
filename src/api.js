@@ -12,6 +12,7 @@ const { now, sqlDate, levelFromXp, parseSqlDate } = require('./util');
 const items  = require('./items');
 const quests = require('./quests');
 const { locate } = require('./location');
+const bugs   = require('./bugreports');
 
 const REPORT_CATEGORIES = { cheating: 'Cheating', botting: 'Botting', exploit: 'Exploit / bug abuse', chat: 'Chat abuse', harassment: 'Harassment', scam: 'Scam / RMT', name: 'Offensive name', other: 'Other' };
 const REPORT_STATUS = { open: 'open', action: 'action taken', rejected: 'no violation', duplicate: 'duplicate' };
@@ -81,6 +82,31 @@ function register (router, db, live)
         shortMatchSeconds: rules.thresholds(db).short_match_seconds,
         maxApm: rules.thresholds(db).apm_max,
     }));
+
+    // -----------------------------------------------------------------------------------------------------------------
+    // bug reports (hotkey F12)
+    // -----------------------------------------------------------------------------------------------------------------
+
+    router.get('/api/bugs', () => ({ directory: bugs.DIRECTORY, reports: bugs.list() }));
+
+    router.get('/api/bugs/:name', ({ params }) => {
+        const report = bugs.detail(params.name);
+        if (report === null) {
+            throw new HttpError(404, 'Report not found');
+        }
+
+        return report;
+    });
+
+    router.get('/api/bugs/:name/screenshot', ({ params, res }) => {
+        const image = bugs.screenshot(params.name);
+        if (image === null) {
+            throw new HttpError(404, 'Screenshot not found');
+        }
+
+        res.writeHead(200, { 'Content-Type': 'application/octet-stream', 'Content-Length': image.length, 'Cache-Control': 'no-store' });
+        res.end(image);
+    });
 
     router.get('/api/dashboard', () => {
         const t = now();

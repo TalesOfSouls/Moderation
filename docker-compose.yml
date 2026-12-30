@@ -17,6 +17,8 @@ services:
       HOST: 0.0.0.0
       PORT: 8090
       TOS_DB: /var/www/website/TalesOfSouls.db
+      BUG_REPORTS: /var/bug_reports
     volumes:
       - ./:/var/moderation
       - ./../Website/:/var/www/website
+      - ./../build/editor_win32/bug_reports/:/var/bug_reports:ro

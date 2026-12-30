@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Tales of Souls – Moderation
 
 Internal tool for the team. Players never see it. It runs on Node.js (version 22.5 or newer) and has **no npm dependencies**: just
@@ -44,6 +43,7 @@ The server only listens on `127.0.0.1` unless `HOST` is set.
 | `HOST` | `127.0.0.1` | Listen address |
 | `PORT` | `8090` | Port |
 | `TOS_DB` | `../Website/TalesOfSouls.db` | Database file |
+| `BUG_REPORTS` | `../build/editor_win32/bug_reports` | Directory with the bug reports (F12) of the editor, only read |
 | `SECURE_COOKIE` | – | `1` = session cookie only over https (behind a https proxy) |
 
 ## Sign in
@@ -75,6 +75,7 @@ Bans can be permanent or temporary (1 hour - 1 year or a custom number of days);
 | Character profile | **Current location** (running instance/match, zone, position with a small map, server; refreshed every 15 seconds; last known location for offline characters), statistics, encounters, **routes** (a drawn map compared with other sessions) and **input analysis** (timing histogram, combo regularity) |
 | Player support | Chat with players. Messages are stored in `mod_support_message`, and the game delivers them |
 | Player reports | Reports sent by players: mark them as *action taken*, *no violation* or *duplicate*. The **Reporters** tab shows for every reporter how many reports he sent, how many players he reported, how often the same player, and how many reports resulted in an action. Reporting can be blocked for a time |
+| Bug reports | Reports submitted with the hotkey F12 in the editor, newest first: text of the user, screenshot, state (map, position, renderer) and the `error.log` of the session, split into log messages (colored, filter per type, search), system and settings |
 | Item trace | Every item has a unique item id. The trace shows all copies of an id (duplicates), its complete history and trades. Copies can be removed |
 | Inventories | Player profile, character profile and guild page: backpacks, account stash and guild vault. Items can be **given** (an item, or a piece of equipment with type/name/rarity/level) and **removed** (also partly). A reason is required and logged |
 | Quests | Player and character profile: mark a quest or a single step as completed, or reset it |
@@ -159,6 +160,3 @@ It also creates inventories for all characters, accounts and guilds, quest progr
 The player who asked the support about a lost lantern is stuck at "Recover the old lantern" in *The Ghost Paths*.
 
 Because the data is relative to the time of the seed, run it again before a demo after a few days.
-=======
-# Moderation
->>>>>>> 062c28756aef74bc63b5511d643ce19c6bcec317

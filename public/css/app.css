@@ -542,3 +542,31 @@ tr.clickable { cursor: pointer; }
 .location-body { display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; }
 .location-body .facts { flex: 1; }
 .minimap { border: 1px solid var(--line); border-radius: var(--radius); flex: 0 0 auto; width: 120px; height: 120px; }
+
+/* bug reports */
+.bug-excerpt { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; max-width: 700px; overflow-wrap: anywhere; }
+.bug-text { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; }
+.bug-image { display: flex; align-items: center; justify-content: center; min-height: 200px; padding: 6px; }
+.bug-image canvas { max-width: 100%; max-height: 70vh; cursor: zoom-in; }
+.bug-image canvas:fullscreen { max-height: none; object-fit: contain; }
+.bug-cards { columns: 3 320px; column-gap: 14px; }
+.bug-cards.wide { columns: 2 480px; }
+.bug-cards .panel { break-inside: avoid; margin-bottom: 14px; }
+.bug-cards .facts + .facts { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+.bug-cards dt[title]:not([title=""]) { cursor: help; }
+
+.log { --type: var(--muted); max-height: 75vh; overflow: auto; background: #0b0f14; border: 1px solid var(--line); border-radius: var(--radius); font-family: var(--mono); font-size: 12px; }
+.log-line { display: grid; grid-template-columns: 90px 72px minmax(0, 1fr); gap: 10px; padding: 1px 10px; border-left: 3px solid var(--type); content-visibility: auto; contain-intrinsic-height: auto 20px; }
+.log-line:hover { background: rgba(255, 255, 255, .04); }
+.log-line time { color: var(--muted); }
+.log-line b { color: var(--type); font-weight: 600; }
+.log-line span { white-space: pre-wrap; overflow-wrap: anywhere; }
+[data-type="INFO"] { --type: var(--accent); }
+[data-type="PERF"] { --type: var(--purple); }
+[data-type="WARNING"] { --type: var(--warn); }
+[data-type="ERROR"] { --type: var(--bad); }
+[data-type="START"], [data-type="BEGIN"], [data-type="END"] { --type: var(--ok); }
+.log-line[data-type="WARNING"] { background: rgba(245, 185, 66, .07); }
+.log-line[data-type="ERROR"] { background: rgba(255, 107, 107, .12); }
+.log-type { border-color: var(--line); color: var(--muted); opacity: .55; }
+.log-type.active { border-color: var(--type, var(--muted)); color: var(--type, var(--text)); opacity: 1; }

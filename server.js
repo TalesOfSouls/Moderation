@@ -9,6 +9,7 @@
  *   HOST    Address to listen on (default 127.0.0.1 = only reachable from this computer)
  *   PORT    Port (default 8090)
  *   TOS_DB  Path to TalesOfSouls.db (default ../Website/TalesOfSouls.db)
+ *   BUG_REPORTS  Directory with the bug reports (default ../build/editor_win32/bug_reports)
  *   SECURE_COOKIE=1  Only send the session cookie over https (when it runs behind a https proxy)
  */
 'use strict';
